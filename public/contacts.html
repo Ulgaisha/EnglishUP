@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Байланыс — EnglishUp</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/contacts.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">English<span>Up</span></a>
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Қараңғы тақырыпқа ауысу" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="burger" id="burger" type="button" aria-label="Мәзір" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html">Курстар</a></li>
+          <li><a href="teachers.html">Мұғалімдер</a></li>
+          <li><a href="contacts.html" class="active" aria-current="page">Байланыс</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container contact-layout">
+        <form class="contact-form" id="contact-form" action="#" method="post" novalidate>
+          <h1>Бізге жазыңыз</h1>
+
+          <p class="form-success" id="form-success" role="status" hidden></p>
+
+          <div class="field">
+            <label for="name">Аты-жөні *</label>
+            <input type="text" id="name" name="name" autocomplete="name">
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 700 123 45 67" autocomplete="tel">
+            <p class="error" id="phone-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email (міндетті емес)</label>
+            <input type="email" id="email" name="email" placeholder="name@mail.kz" autocomplete="email">
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="date">Сынақ сабағының күні *</label>
+            <input type="date" id="date" name="date">
+            <p class="error" id="date-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="message">Хабарлама *</label>
+            <textarea id="message" name="message" rows="5" maxlength="300"></textarea>
+            <div class="field-hint">
+              <p class="error" id="message-error" aria-live="polite"></p>
+              <span class="char-count" id="char-count">0 / 300</span>
+            </div>
+          </div>
+          <button class="btn" type="submit">Жіберу</button>
+        </form>
+        <div class="contact-info">
+          <address>
+            <h2 class="contact-title">Мекенжай</h2>
+            <p>Алматы, Абай даңғылы 10</p>
+          </address>
+          <div>
+            <h2 class="contact-title">Телефон</h2>
+            <p>+7 (700) 123-45-67</p>
+          </div>
+          <div>
+            <h2 class="contact-title">Жұмыс уақыты</h2>
+            <p>Дс–Жм: 09:00 – 20:00</p>
+            <p>Сб: 10:00 – 16:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section map-section">
+      <div class="container map-box">
+        <div class="map-text">
+          <h2>Біз қайдамыз</h2>
+          <p>Абай даңғылы 10, 2-қабат. Метро «Абай» станциясынан 5 минут жаяу.</p>
+        </div>
+        <img class="map-img" src="images.jpg/map.svg" alt="Офистің картадағы орны">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <h3>Байланыс</h3>
+        <p>Алматы, Абай даңғылы 10</p>
+        <p>+7 (700) 123-45-67</p>
+        <p>info@englishup.kz</p>
+      </div>
+      <nav class="footer-col">
+        <h3>Беттер</h3>
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html">Курстар</a></li>
+          <li><a href="teachers.html">Мұғалімдер</a></li>
+          <li><a href="contacts.html">Байланыс</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Әлеуметтік желілер</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/">Instagram</a></li>
+          <li><a href="https://t.me/">Telegram</a></li>
+          <li><a href="https://www.youtube.com/">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EnglishUp. Барлық құқықтар қорғалған.</p>
+    </div>
+  </footer>
+</body>
+</html>

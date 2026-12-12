@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мұғалімдер — EnglishUp</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/teachers.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">English<span>Up</span></a>
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Қараңғы тақырыпқа ауысу" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="burger" id="burger" type="button" aria-label="Мәзір" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html">Курстар</a></li>
+          <li><a href="teachers.html" class="active" aria-current="page">Мұғалімдер</a></li>
+          <li><a href="contacts.html">Байланыс</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Біздің мұғалімдер</h1>
+        <p>Барлық мұғалімнің халықаралық сертификаты және оқыту тәжірибесі бар.</p>
+
+        <div class="toolbar">
+          <input class="search-input" type="search" id="teacher-search" placeholder="Мұғалімді іздеу: аты немесе бағыты" aria-label="Мұғалімді іздеу">
+          <div class="filter-list" id="teacher-filters">
+            <button class="filter-btn active" type="button" data-category="all">Барлығы</button>
+            <button class="filter-btn" type="button" data-category="ielts">IELTS</button>
+            <button class="filter-btn" type="button" data-category="speaking">Сөйлеу клубы</button>
+            <button class="filter-btn" type="button" data-category="beginner">Бастауыш</button>
+            <button class="filter-btn" type="button" data-category="business">Business English</button>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <!-- the cards are loaded from GET /api/teachers by js/teachers.js -->
+        <div class="team-list" id="teacher-list"></div>
+        <p class="no-results" id="no-results" hidden>Ештеңе табылмады. Басқа сөз жазып немесе басқа бағытты таңдап көріңіз.</p>
+      </div>
+    </section>
+
+    <section class="section cta-bar">
+      <div class="container cta-inner">
+        <div>
+          <h2>Тегін сынақ сабағы</h2>
+          <p>Мұғаліммен танысып, сабақ қалай өтетінін өзің көр.</p>
+        </div>
+        <a class="btn btn-light" href="contacts.html">Жазылу</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Жабу">×</button>
+      <div class="avatar" id="modal-avatar"></div>
+      <h2 id="modal-title"></h2>
+      <p class="role" id="modal-role"></p>
+      <p id="modal-category"></p>
+      <p id="modal-details"></p>
+      <a class="btn" href="contacts.html">Сынақ сабағына жазылу</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <h3>Байланыс</h3>
+        <p>Алматы, Абай даңғылы 10</p>
+        <p>+7 (700) 123-45-67</p>
+        <p>info@englishup.kz</p>
+      </div>
+      <nav class="footer-col">
+        <h3>Беттер</h3>
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html">Курстар</a></li>
+          <li><a href="teachers.html">Мұғалімдер</a></li>
+          <li><a href="contacts.html">Байланыс</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Әлеуметтік желілер</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/">Instagram</a></li>
+          <li><a href="https://t.me/">Telegram</a></li>
+          <li><a href="https://www.youtube.com/">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EnglishUp. Барлық құқықтар қорғалған.</p>
+    </div>
+  </footer>
+</body>
+</html>

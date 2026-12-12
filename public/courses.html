@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Курстар — EnglishUp</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/courses.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">English<span>Up</span></a>
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Қараңғы тақырыпқа ауысу" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="burger" id="burger" type="button" aria-label="Мәзір" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html" class="active" aria-current="page">Курстар</a></li>
+          <li><a href="teachers.html">Мұғалімдер</a></li>
+          <li><a href="contacts.html">Байланыс</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Курстар</h1>
+        <p>Деңгейіңді анықта және өзіңе сай курсты таңда.</p>
+        <ul class="level-list">
+          <li class="level-row">
+            <div class="level-badge">A1</div>
+            <div class="level-info">
+              <h2 class="level-title">Бастапқы деңгей</h2>
+              <p>Әліпби, қарапайым сөйлемдер және күнделікті сөздер.</p>
+            </div>
+            <div class="level-price">25 000 ₸ / ай</div>
+          </li>
+          <li class="level-row">
+            <div class="level-badge">B1</div>
+            <div class="level-info">
+              <h2 class="level-title">Орта деңгей</h2>
+              <p>Еркін диалог, мәтіндерді түсіну және хат жазу.</p>
+            </div>
+            <div class="level-price">30 000 ₸ / ай</div>
+          </li>
+          <li class="level-row">
+            <div class="level-badge">C1</div>
+            <div class="level-info">
+              <h2 class="level-title">IELTS дайындығы</h2>
+              <p>Емтихан форматы, уақытты бөлу және жазбаша тапсырмалар.</p>
+            </div>
+            <div class="level-price">40 000 ₸ / ай</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section calc-section">
+      <div class="container calc-layout">
+        <div class="calc-intro">
+          <h2>Баға калькуляторы</h2>
+          <p>Курсты, оқу айларының санын таңда — жалпы баға бірден есептеледі. 3 айдан бастап жеңілдік бар: 3 ай — 5%, 6 ай — 10%, 12 ай — 15%.</p>
+        </div>
+        <form class="calc" id="calc-form" action="#">
+          <div class="field">
+            <label for="calc-course">Курс</label>
+            <select id="calc-course" name="course">
+              <option value="25000">A1 — Бастапқы деңгей</option>
+              <option value="30000">B1 — Орта деңгей</option>
+              <option value="40000">C1 — IELTS дайындығы</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-months">Оқу мерзімі: <span id="calc-months-value">1 ай</span></label>
+            <input type="range" id="calc-months" name="months" min="1" max="12" value="1">
+          </div>
+          <label class="calc-check" for="calc-individual">
+            <input type="checkbox" id="calc-individual" name="individual">
+            Жеке сабақ (+50%)
+          </label>
+          <div class="calc-result" aria-live="polite">
+            <p>Айлық баға: <strong id="calc-monthly"></strong></p>
+            <p>Жеңілдік: <strong id="calc-discount"></strong></p>
+            <p class="calc-total">Барлығы: <span id="calc-total"></span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="container faq-layout">
+        <div class="faq-side">
+          <h2>Жиі қойылатын сұрақтар</h2>
+          <p>Жазылар алдында білгің келетін негізгі жауаптар. Сұраққа басып, жауабын ашыңыз.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">Сабақ қанша уақытқа созылады?</button></h3>
+            <div class="faq-answer"><p>Бір сабақ 90 минут, аптасына 2–3 рет өтеді.</p></div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">Деңгейімді қалай білемін?</button></h3>
+            <div class="faq-answer"><p>Тегін тестілеуден өтесің, мұғалім деңгейіңді айтады.</p></div>
+          </article>
+          <article class="faq-item">
+            <h3><button class="faq-question" type="button" aria-expanded="false">Онлайн оқуға бола ма?</button></h3>
+            <div class="faq-answer"><p>Иә, барлық курсты Zoom арқылы онлайн оқуға болады.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <h3>Байланыс</h3>
+        <p>Алматы, Абай даңғылы 10</p>
+        <p>+7 (700) 123-45-67</p>
+        <p>info@englishup.kz</p>
+      </div>
+      <nav class="footer-col">
+        <h3>Беттер</h3>
+        <ul>
+          <li><a href="index.html">Басты бет</a></li>
+          <li><a href="courses.html">Курстар</a></li>
+          <li><a href="teachers.html">Мұғалімдер</a></li>
+          <li><a href="contacts.html">Байланыс</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h3>Әлеуметтік желілер</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/">Instagram</a></li>
+          <li><a href="https://t.me/">Telegram</a></li>
+          <li><a href="https://www.youtube.com/">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EnglishUp. Барлық құқықтар қорғалған.</p>
+    </div>
+  </footer>
+</body>
+</html>
