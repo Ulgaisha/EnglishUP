@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Служебная страница: не индексируется поисковиками и не ссылается из публичной навигации -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админ-панель — EnglishUp</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Мазмұнға өту</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">English<span>Up</span></a>
+      <p class="admin-badge">Админ-панель</p>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Блок 1 · Заявки: данные из GET /api/bookings -->
+    <section class="section">
+      <div class="container">
+        <div class="admin-head">
+          <h1>Келген өтінімдер</h1>
+          <button class="btn btn-small" id="bookings-refresh" type="button">Жаңарту</button>
+        </div>
+        <p class="result-count" id="bookings-count" aria-live="polite"></p>
+        <p class="error" id="bookings-error" aria-live="polite" hidden></p>
+        <div class="table-wrap">
+          <table class="admin-table" id="bookings-table">
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Аты-жөні</th>
+                <th scope="col">Телефон</th>
+                <th scope="col">Email</th>
+                <th scope="col">Сабақ күні</th>
+                <th scope="col">Хабарлама</th>
+                <th scope="col">Келді</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+          </table>
+        </div>
+        <p class="no-results" id="bookings-empty" hidden>Әзірге өтінім жоқ.</p>
+      </div>
+    </section>
+
+    <!-- Блок 2 · Создание карточки преподавателя: POST /api/teachers -->
+    <section class="section admin-section">
+      <div class="container admin-layout">
+        <form class="contact-form admin-form" id="teacher-form" action="#" method="post" novalidate>
+          <h2>Мұғалім қосу</h2>
+
+          <p class="form-success" id="teacher-success" role="status" hidden></p>
+          <p class="error" id="teacher-form-error" aria-live="polite"></p>
+
+          <div class="field">
+            <label for="teacher-name">Аты-жөні *</label>
+            <input type="text" id="teacher-name" name="name" maxlength="100" autocomplete="off">
+            <p class="error" id="teacher-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="teacher-initials">Бас әріптер (аватар үшін) *</label>
+            <input type="text" id="teacher-initials" name="initials" maxlength="4" placeholder="АА" autocomplete="off">
+            <p class="error" id="teacher-initials-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="teacher-role">Лауазымы / мамандығы *</label>
+            <input type="text" id="teacher-role" name="role" maxlength="100" placeholder="Senior IELTS Instructor" autocomplete="off">
+            <p class="error" id="teacher-role-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="teacher-category">Бағыт *</label>
+            <select id="teacher-category" name="category">
+              <option value="">— таңдаңыз —</option>
+              <option value="ielts">IELTS</option>
+              <option value="speaking">Сөйлеу клубы</option>
+              <option value="beginner">Бастауыш</option>
+              <option value="business">Business English</option>
+            </select>
+            <p class="error" id="teacher-category-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="teacher-details">Толық ақпарат *</label>
+            <textarea id="teacher-details" name="details" rows="5" maxlength="1000"></textarea>
+            <div class="field-hint">
+              <p class="error" id="teacher-details-error" aria-live="polite"></p>
+              <span class="char-count" id="teacher-details-count">0 / 1000</span>
+            </div>
+          </div>
+          <button class="btn" type="submit" id="teacher-submit">Сақтау</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Блок 3 · Управление карточками: GET /api/teachers и DELETE /api/teachers/:id -->
+    <section class="section">
+      <div class="container">
+        <div class="admin-head">
+          <h2>Мұғалімдер тізімі</h2>
+          <button class="btn btn-small" id="teachers-refresh" type="button">Жаңарту</button>
+        </div>
+        <p class="result-count" id="teachers-count" aria-live="polite"></p>
+        <p class="error" id="teachers-error" aria-live="polite" hidden></p>
+        <div class="team-list" id="admin-teacher-list"></div>
+        <p class="no-results" id="teachers-empty" hidden>Мұғалімдер жоқ.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p><a href="index.html">← Сайтқа оралу</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="420" height="300" fill="#fee2e2"/>
+  <g stroke="#ffffff" fill="none"><path d="M0 190H420" stroke-width="34"/><path d="M110 0V300M320 0V300M0 70H420" stroke-width="14"/></g>
+  <text x="16" y="196" font-family="Arial, sans-serif" font-size="16" fill="#7f1d1d">Абай даңғылы</text>
+  <path d="M215 182c-28-34-42-56-42-76a42 42 0 0 1 84 0c0 20-14 42-42 76z" fill="#b91c1c"/>
+  <circle cx="215" cy="106" r="15" fill="#ffffff"/>
+</svg>

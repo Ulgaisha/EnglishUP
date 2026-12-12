@@ -1,0 +1,19 @@
+# Зависимости — ставятся командой npm install
+node_modules/
+
+# Секреты: реальные учётные данные БД никогда не попадают в репозиторий
+.env
+.env.*
+!.env.example
+
+# Логи и отладочные файлы
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# Файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

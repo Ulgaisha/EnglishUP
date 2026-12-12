@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="400" fill="#fef2f2"/>
+  <path d="M50 60h270a20 20 0 0 1 20 20v80a20 20 0 0 1-20 20H130l-45 40 8-40H50a20 20 0 0 1-20-20V80a20 20 0 0 1 20-20z" fill="#b91c1c"/>
+  <path d="M280 190h270a20 20 0 0 1 20 20v80a20 20 0 0 1-20 20h-43l8 40-45-40H280a20 20 0 0 1-20-20v-80a20 20 0 0 1 20-20z" fill="#fecaca"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="34" text-anchor="middle"><text x="185" y="132" fill="#ffffff">How are you?</text><text x="415" y="262" fill="#7f1d1d">Great, thanks!</text></g>
+</svg>

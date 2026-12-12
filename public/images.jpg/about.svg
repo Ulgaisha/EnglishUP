@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="400" fill="#fee2e2"/>
+  <rect x="130" y="40" width="340" height="150" rx="10" fill="#7f1d1d"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle"><text x="300" y="112" font-size="46">ABC</text><text x="300" y="158" font-size="26">Hello, everyone!</text></g>
+  <circle cx="130" cy="240" r="42" fill="#b91c1c"/>
+  <path d="M50 420v-50a80 70 0 0 1 160 0v50z" fill="#b91c1c"/>
+  <circle cx="300" cy="265" r="42" fill="#dc2626"/>
+  <path d="M220 445v-50a80 70 0 0 1 160 0v50z" fill="#dc2626"/>
+  <circle cx="470" cy="240" r="42" fill="#b91c1c"/>
+  <path d="M390 420v-50a80 70 0 0 1 160 0v50z" fill="#b91c1c"/>
+  <rect y="370" width="600" height="30" fill="#fecaca"/>
+</svg>
