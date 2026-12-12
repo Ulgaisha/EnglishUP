@@ -12,9 +12,9 @@
 | # | Участник | Роль | Зона ответственности | GitHub |
 |---|----------|------|---------------------|--------|
 | 1 | Ulgaisha | Тимлид | Инфраструктура, админ-панель, документация, R1 (бургер, FAQ) | [@Ulgaisha](https://github.com/Ulgaisha) |
-| 2 | Fill [Аты-жөні] | Слой данных | PostgreSQL: схема, seed, пул соединений; R2 (тема), калькулятор | Fill [@username] |
-| 3 | Fill [Аты-жөні] | REST API преподавателей | Маршруты `/api/teachers`, карточки, модалка; R3 | Fill [@username] |
-| 4 | Fill [Аты-жөні] | REST API заявок | Маршруты `/api/bookings`, валидация формы; R4 | Fill [@username] |
+| 2 | Fill [Аты-жөні] | Слой данных | PostgreSQL: схема, seed, пул соединений; R2 (тема), калькулятор | [@aisokkka](https://github.com/aisokkka) |
+| 3 | Fill [Аты-жөні] | REST API преподавателей | Маршруты `/api/teachers`, карточки, модалка; R3 | [@kuzesabina-oss](https://github.com/kuzesabina-oss) |
+| 4 | Fill [Аты-жөні] | REST API заявок | Маршруты `/api/bookings`, валидация формы; R4 | [@moldirtolegenova-cb](https://github.com/moldirtolegenova-cb) |
 
 ## 3. Таблица исправлений (Fixes)
 
