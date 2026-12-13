@@ -50,33 +50,44 @@ function setFieldError(fieldId, text) {
  * @returns {boolean} true, если ошибок нет
  */
 function validateForm() {
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const date = document.getElementById('date').value;
-  const message = document.getElementById('message').value.trim();
+  const nameInput = document.getElementById('name');
+  const phoneInput = document.getElementById('phone');
+  const emailInput = document.getElementById('email');
+  const dateInput = document.getElementById('date');
+  const messageInput = document.getElementById('message');
+
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const email = emailInput.value.trim();
+  const date = dateInput.value;
+  const message = messageInput.value.trim();
 
   const digits = phone.replace(/\D/g, '');
   let isValid = true;
+  let firstInvalidInput = null;
 
   // Аты-жөні: не пустое, только буквы, пробелы, дефис и апостроф
   if (name === '') {
     setFieldError('name', 'Аты-жөніңізді енгізіңіз.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || nameInput;
   } else if (!/^[\p{L}\s'-]+$/u.test(name)) {
     setFieldError('name', 'Аты-жөнде тек әріптер болуы керек.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || nameInput;
   } else {
     setFieldError('name', '');
   }
 
-  // Телефон: 11 цифра, начинается с 7 или 8
+  // Телефон: 11 цифр, начинается с 7 или 8
   if (phone === '') {
     setFieldError('phone', 'Телефон нөмірін енгізіңіз.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || phoneInput;
   } else if (digits.length !== 11 || (digits[0] !== '7' && digits[0] !== '8')) {
     setFieldError('phone', 'Телефон 11 цифрадан тұруы керек және 7 немесе 8-ден басталуы керек.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || phoneInput;
   } else {
     setFieldError('phone', '');
   }
@@ -85,6 +96,7 @@ function validateForm() {
   if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     setFieldError('email', 'Email пішімі дұрыс емес, мысалы name@mail.kz.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || emailInput;
   } else {
     setFieldError('email', '');
   }
@@ -93,9 +105,11 @@ function validateForm() {
   if (date === '') {
     setFieldError('date', 'Сабақ күнін таңдаңыз.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || dateInput;
   } else if (date < todayISO()) {
     setFieldError('date', 'Күн бүгіннен бұрын бола алмайды.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || dateInput;
   } else {
     setFieldError('date', '');
   }
@@ -103,8 +117,13 @@ function validateForm() {
   if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) {
     setFieldError('message', 'Хабарлама 10–300 таңба болуы керек.');
     isValid = false;
+    firstInvalidInput = firstInvalidInput || messageInput;
   } else {
     setFieldError('message', '');
+  }
+
+  if (firstInvalidInput !== null) {
+    firstInvalidInput.focus();
   }
 
   return isValid;
@@ -137,12 +156,14 @@ function showFormError(text) {
     form.querySelector('button[type="submit"]').before(box);
   }
   box.textContent = text;
+  box.hidden = text === '';
 }
 
 function clearFormError() {
   const box = document.getElementById('form-error');
   if (box !== null) {
     box.textContent = '';
+    box.hidden = true;
   }
 }
 
