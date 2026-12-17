@@ -111,7 +111,7 @@ function showListMessage(text) {
  * Во время запроса показывается «Жүктелуде…», при ошибке — понятное сообщение.
  */
 async function loadTeachers() {
-  showListMessage('Жүктелуде…');
+  showListMessage('Жүктелуде...');
 
   try {
     const response = await fetch('/api/teachers');
