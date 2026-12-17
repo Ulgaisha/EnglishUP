@@ -97,6 +97,27 @@ npm start
   }
 ]
 ```
+Пример запроса POST /api/teachers:
+
+```json
+{
+  "name": "Айгерим Сәрсенова",
+  "initials": "АС",
+  "role": "Senior IELTS Instructor",
+  "category": "ielts",
+  "details": "IELTS 8.5, 7 жыл тәжірибе."
+}
+```
+
+Ответ 201 Created: тот же объект с полем `id`. Ответ 400 Bad Request при неверных данных, например при пустом имени или недопустимой категории:
+
+```json
+{ "error": "Аты-жөні бос болмауы және 100 таңбадан аспауы керек" }
+```
+
+Проверки на сервере: `name` и `role` не длиннее 100 символов, `initials` не длиннее 4, `category` одна из `ielts`, `speaking`, `beginner`, `business`, `details` не длиннее 1000 символов.
+
+Пример DELETE /api/teachers/5: ответ 204 No Content (тело пустое). Если преподавателя с таким id нет, ответ 404 Not Found: `{ "error": "Teacher not found" }`.
 
 ### Заявки
 
