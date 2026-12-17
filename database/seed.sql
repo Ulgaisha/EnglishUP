@@ -1,12 +1,16 @@
 -- =====================================================
 -- EnglishUp · начальные данные: 10 преподавателей
--- Скрипт добавляет строки только в пустую таблицу.
+-- Inserts missing teachers without duplicating existing records.
 -- Применение: psql -U postgres -d englishup -f database/seed.sql
 -- =====================================================
 
 -- Файл сохранён в UTF-8 (без этого psql в Windows портит казахские буквы)
+
+BEGIN;
+
 SET client_encoding = 'UTF8';
 
+LOCK TABLE teachers IN SHARE ROW EXCLUSIVE MODE;
 INSERT INTO teachers (name, initials, role, category, details)
 SELECT v.name, v.initials, v.role, v.category, v.details
 FROM (VALUES
@@ -31,4 +35,11 @@ FROM (VALUES
   ('Аружан Қуанышқызы', 'АҚ', 'Corporate English Coach', 'business',
    'Корпоративтік топтармен жұмыс. Келіссөздер мен хат жазу бойынша практикалық сабақтар.')
 ) AS v (name, initials, role, category, details)
-WHERE NOT EXISTS (SELECT 1 FROM teachers);
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM teachers AS t
+    WHERE t.name = v.name
+      AND t.category = v.category
+);
+
+COMMIT;
