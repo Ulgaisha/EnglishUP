@@ -96,13 +96,22 @@ function applyFilters() {
  * Показывает сообщение в контейнере списка (загрузка или ошибка).
  * @param {string} text
  */
-function showListMessage(text) {
+function showListMessage(text, withRetry) {
   const list = document.getElementById('teacher-list');
   const count = document.getElementById('result-count');
   const message = document.createElement('p');
   message.className = 'no-results';
   message.textContent = text;
   list.replaceChildren(message);
+
+  if (withRetry === true) {
+    const retry = document.createElement('button');
+    retry.className = 'btn btn-small';
+    retry.type = 'button';
+    retry.textContent = 'Қайталау';
+    retry.addEventListener('click', loadTeachers);
+    list.appendChild(retry);
+  }
   count.textContent = '';
 }
 
@@ -125,7 +134,7 @@ async function loadTeachers() {
     const reason = error instanceof TypeError
       ? 'Сервермен байланыс жоқ.'
       : 'Сервер қатесі.';
-    showListMessage('Каталогты жүктеу мүмкін болмады. ' + reason + ' Кейінірек қайталап көріңіз.');
+    showListMessage('Каталогты жүктеу мүмкін болмады. ' + reason + ' Кейінірек қайталап көріңіз.', true);
   }
 }
 
