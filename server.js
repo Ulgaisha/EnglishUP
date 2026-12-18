@@ -75,8 +75,9 @@ function validateBooking(body) {
   }
 
   const digits = phone.replace(/\D/g, '');
-  if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 15) {
-    return 'Телефон нөмірі 10–15 цифрдан тұруы керек, мысалы +7 700 123 45 67';
+  // То же правило, что в форме; 20 — размер колонки phone в базе
+  if (phone.length > 20 || !/^\+?[\d\s()-]+$/.test(phone) || !/^[78]\d{10}$/.test(digits)) {
+    return 'Телефон 11 цифрдан тұруы, 7 немесе 8-ден басталуы және 20 таңбадан аспауы керек';
   }
 
   if (email !== '' && (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
@@ -86,10 +87,15 @@ function validateBooking(body) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(lessonDate)) {
     return 'Сабақ күні YYYY-MM-DD пішімінде болуы керек';
   }
-  const parsed = new Date(lessonDate + 'T00:00:00');
+  // new Date «переносит» несуществующие дни (31 февраля → март), поэтому сверяем месяц и день
+  const [year, month, day] = lessonDate.split('-').map(Number);
+  const parsed = new Date(year, month - 1, day);
+  if (parsed.getMonth() !== month - 1 || parsed.getDate() !== day) {
+    return 'Мұндай күн жоқ, сабақ күнін тексеріңіз';
+  }
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  if (Number.isNaN(parsed.getTime()) || parsed < today) {
+  if (parsed < today) {
     return 'Сабақ күні бүгіннен бұрын болмауы керек';
   }
 
@@ -98,7 +104,6 @@ function validateBooking(body) {
   }
   return null;
 }
-
 /* ---------- Преподаватели ---------- */
 
 app.get('/api/teachers', async function (req, res) {
