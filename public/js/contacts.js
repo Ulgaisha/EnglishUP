@@ -234,6 +234,13 @@ function initContactForm() {
   date.min = todayISO();
 
   form.addEventListener('submit', handleSubmit);
+  // Ошибка под полем исчезает, как только посетитель начинает его исправлять
+  form.addEventListener('input', function (event) {
+    const target = event.target;
+    if (target && target.id && target.getAttribute('aria-invalid') === 'true') {
+      setFieldError(target.id, '');
+    }
+  });
   message.addEventListener('input', updateCharCount);
   updateCharCount();
 }
