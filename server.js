@@ -106,6 +106,23 @@ function validateBooking(body) {
 }
 /* ---------- Преподаватели ---------- */
 
+// Самое большое значение типа SERIAL (INTEGER) в PostgreSQL
+const MAX_ID = 2147483647;
+
+/**
+ * Разбирает id из адреса. Принимаются только обычные цифры:
+ * "0x2", "1e3" и слишком большие числа id не считаются.
+ * @param {string} value
+ * @returns {number|null}
+ */
+function parseId(value) {
+  if (!/^\d+$/.test(value)) {
+    return null;
+  }
+  const id = Number(value);
+  return id >= 1 && id <= MAX_ID ? id : null;
+}
+
 app.get('/api/teachers', async function (req, res) {
   try {
     const result = await pool.query(
@@ -142,8 +159,8 @@ app.post('/api/teachers', async function (req, res) {
 });
 
 app.delete('/api/teachers/:id', async function (req, res) {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id < 1) {
+  const id = parseId(req.params.id);
+  if (id === null) {
     return res.status(404).json({ error: 'Teacher not found' });
   }
   try {
