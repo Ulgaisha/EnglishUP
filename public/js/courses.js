@@ -88,7 +88,10 @@ function initPriceCalculator() {
 
     document.getElementById('calc-months-value').textContent = count + ' ай';
     document.getElementById('calc-monthly').textContent = formatTenge(monthly);
-    document.getElementById('calc-discount').textContent = Math.round(rate * 100) + '% (' + formatTenge(discount) + ')';
+    document.getElementById('calc-full').textContent = formatTenge(monthly * count);
+    document.getElementById('calc-discount').textContent = discount > 0
+      ? Math.round(rate * 100) + '% (үнемдейсіз ' + formatTenge(discount) + ')'
+      : '3 айдан бастап';
     document.getElementById('calc-total').textContent = formatTenge(monthly * count - discount);
   }
 

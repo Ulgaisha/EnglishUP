@@ -94,11 +94,33 @@ function applyTheme(theme) {
 }
 
 /**
- * Читает сохранённую тему и переключает её по кнопке.
- * Выбор хранится в localStorage строкой и действует на всех страницах.
+ * Читает сохранённый выбор. localStorage может быть запрещён настройками браузера.
+ * @returns {string|null} "dark", "light" или null, если пользователь ещё не выбирал
+ */
+function readSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+/** Сохраняет выбор темы; если хранилище недоступно, тема действует только на этой странице. */
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    console.warn('Тақырыпты сақтау мүмкін болмады:', error.message);
+  }
+}
+
+/**
+ * Применяет тему и переключает её по кнопке.
+ * Пока пользователь не выбрал тему сам, берётся тема операционной системы.
  */
 function initThemeToggle() {
-  applyTheme(localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(readSavedTheme() || (systemDark ? 'dark' : 'light'));
 
   const button = document.getElementById('theme-toggle');
   if (button === null) {
@@ -106,7 +128,7 @@ function initThemeToggle() {
   }
   button.addEventListener('click', function () {
     const next = document.body.classList.contains('dark') ? 'light' : 'dark';
-    localStorage.setItem(THEME_KEY, next);
+    saveTheme(next);
     applyTheme(next);
   });
 }
