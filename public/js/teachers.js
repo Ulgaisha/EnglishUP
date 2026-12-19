@@ -79,13 +79,16 @@ function renderCards(teachers) {
  * Применяет текущие поиск и категорию к загруженным преподавателям.
  */
 function applyFilters() {
-  const query = teacherState.query.toLowerCase();
+  // Каждое слово запроса должно найтись: «айгерим ielts» найдёт Айгерим из IELTS
+  const words = teacherState.query.toLowerCase().split(/\s+/).filter(Boolean);
 
   const filtered = teacherState.all.filter(function (teacher) {
     const matchesCategory = teacherState.category === 'all' || teacher.category === teacherState.category;
     const direction = CATEGORY_LABELS[teacher.category] || '';
     const haystack = [teacher.name, teacher.role, direction, teacher.details].join(' ').toLowerCase();
-    const matchesQuery = query === '' || haystack.includes(query);
+    const matchesQuery = words.every(function (word) {
+      return haystack.includes(word);
+    });
     return matchesCategory && matchesQuery;
   });
 
