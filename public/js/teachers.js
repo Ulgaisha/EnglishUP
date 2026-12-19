@@ -140,11 +140,15 @@ async function loadTeachers() {
 
 /* ---------- Модальное окно ---------- */
 
+let lastModalTrigger = null;
+
 /**
  * Открывает модальное окно с подробной информацией о преподавателе.
  * @param {object} teacher
  */
 function openTeacherModal(teacher) {
+  // Запоминаем кнопку, чтобы вернуть на неё фокус после закрытия
+  lastModalTrigger = document.activeElement;
   const modal = document.getElementById('teacher-modal');
   document.getElementById('modal-avatar').textContent = teacher.initials;
   document.getElementById('modal-title').textContent = teacher.name;
@@ -167,6 +171,10 @@ function closeTeacherModal() {
   }
   modal.classList.remove('open');
   document.body.classList.remove('no-scroll');
+  if (lastModalTrigger !== null) {
+    lastModalTrigger.focus();
+    lastModalTrigger = null;
+  }
 }
 
 function initTeacherModal() {
